@@ -4,6 +4,8 @@ import 'package:nmc_panel/features/authentication/controllers/auth_controller.da
 import 'package:nmc_panel/util/constants/app_colors.dart';
 import 'package:nmc_panel/util/constants/panel_colors.dart';
 import 'package:provider/provider.dart';
+import 'package:nmc_panel/common/widgets/app_large_btn.dart';
+import 'package:nmc_panel/common/widgets/app_small_btn.dart';
 
 /// Placeholder admin landing page (no admin designs yet).
 class AdminHome extends StatelessWidget {
@@ -26,19 +28,18 @@ class AdminHome extends StatelessWidget {
               children: [
                 const NmcLogo(height: 30),
                 const SizedBox(width: 24),
-                const Text('Administration panel',
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500)),
+                const Text(
+                  'Administration panel',
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+                ),
                 const Spacer(),
                 SizedBox(
-                  width: 100,
-                  child: OutlinedButton(
+                  width: 110,
+                  child: AppSmallButton(
+                    label: 'Logout',
+                    type: AppButtonType.outlined,
+                    color: TAppColors.cancel,
                     onPressed: () => context.read<AuthController>().signOut(),
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size.fromHeight(36),
-                      foregroundColor: TAppColors.cancel,
-                      side: const BorderSide(color: TAppColors.cancel),
-                    ),
-                    child: const Text('Logout', style: TextStyle(fontSize: 12)),
                   ),
                 ),
               ],
@@ -50,13 +51,19 @@ class AdminHome extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Welcome, ${user?.firstName ?? ''}',
-                      style: const TextStyle(
-                          fontSize: 20, fontWeight: FontWeight.w700, color: TAppColors.primary)),
+                  Text(
+                    'Welcome, ${user?.firstName ?? ''}',
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                      color: TAppColors.primary,
+                    ),
+                  ),
                   const SizedBox(height: 8),
                   const Text(
-                      'Administration screens (staff, branches, reports) will be added here.',
-                      style: TextStyle(fontSize: 13, color: TPanelColors.muted)),
+                    'Administration screens (staff, branches, reports) will be added here.',
+                    style: TextStyle(fontSize: 13, color: TPanelColors.muted),
+                  ),
                 ],
               ),
             ),

@@ -5,6 +5,7 @@ import 'package:nmc_panel/common/widgets/auth_scaffold.dart';
 import 'package:nmc_panel/common/widgets/labeled_field.dart';
 import 'package:nmc_panel/features/authentication/controllers/auth_controller.dart';
 import 'package:provider/provider.dart';
+import 'package:nmc_panel/common/widgets/app_large_btn.dart';
 
 class SetPasswordScreen extends StatefulWidget {
   const SetPasswordScreen({super.key, required this.oobCode});
@@ -67,9 +68,11 @@ class _SetPasswordScreenState extends State<SetPasswordScreen> {
 
   String? _validateNew(String? v) {
     final value = v ?? '';
-    if (value.length < 8) return 'Use at least 8 characters, a number and a symbol.';
+    if (value.length < 8)
+      return 'Use at least 8 characters, a number and a symbol.';
     if (!RegExp(r'\d').hasMatch(value)) return 'Include at least one number.';
-    if (!RegExp(r'[^A-Za-z0-9]').hasMatch(value)) return 'Include at least one symbol.';
+    if (!RegExp(r'[^A-Za-z0-9]').hasMatch(value))
+      return 'Include at least one symbol.';
     return null;
   }
 
@@ -89,11 +92,12 @@ class _SetPasswordScreenState extends State<SetPasswordScreen> {
     } on FirebaseAuthException catch (e) {
       setState(() {
         _error = switch (e.code) {
-          'weak-password' => 'That password is too weak. Choose a stronger one.',
-          'expired-action-code' ||
-          'invalid-action-code' =>
+          'weak-password' =>
+            'That password is too weak. Choose a stronger one.',
+          'expired-action-code' || 'invalid-action-code' =>
             'This link has expired or was already used. Request a new one.',
-          'network-request-failed' => 'Network error. Check your connection and try again.',
+          'network-request-failed' =>
+            'Network error. Check your connection and try again.',
           _ => 'Could not set your password. Please try again.',
         };
       });
@@ -124,15 +128,22 @@ class _SetPasswordScreenState extends State<SetPasswordScreen> {
       return AuthScaffold(
         title: 'Link not valid',
         children: [
-          const HelperText('This link has expired or was already used. '
-              'Request a new reset link to continue.'),
+          const HelperText(
+            'This link has expired or was already used. '
+            'Request a new reset link to continue.',
+          ),
           const SizedBox(height: 16),
-          ElevatedButton(
+          AppButton(
+            label: 'Request a new link',
             onPressed: () => context.go('/forgot-password'),
-            child: const Text('Request a new link'),
           ),
           const SizedBox(height: 8),
-          Center(child: LinkText('← Back to sign in', onTap: () => context.go('/login'))),
+          Center(
+            child: LinkText(
+              '← Back to sign in',
+              onTap: () => context.go('/login'),
+            ),
+          ),
         ],
       );
     }
@@ -164,7 +175,8 @@ class _SetPasswordScreenState extends State<SetPasswordScreen> {
                 autofillHints: const [AutofillHints.newPassword],
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _submit(),
-                validator: (v) => v != _password.text ? 'Passwords do not match.' : null,
+                validator: (v) =>
+                    v != _password.text ? 'Passwords do not match.' : null,
               ),
             ],
           ),
@@ -172,9 +184,10 @@ class _SetPasswordScreenState extends State<SetPasswordScreen> {
         const SizedBox(height: 8),
         const HelperText('Use at least 8 characters, a number and a symbol.'),
         const SizedBox(height: 16),
-        ElevatedButton(
-          onPressed: _saving ? null : _submit,
-          child: _saving ? const ButtonSpinner() : const Text('Set password and continue'),
+        AppButton(
+          label: 'Set password and continue',
+          loading: _saving,
+          onPressed: _submit,
         ),
       ],
     );

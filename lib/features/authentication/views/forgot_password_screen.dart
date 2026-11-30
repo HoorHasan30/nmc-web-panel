@@ -5,6 +5,7 @@ import 'package:nmc_panel/common/widgets/auth_scaffold.dart';
 import 'package:nmc_panel/common/widgets/labeled_field.dart';
 import 'package:nmc_panel/features/authentication/controllers/auth_controller.dart';
 import 'package:provider/provider.dart';
+import 'package:nmc_panel/common/widgets/app_large_btn.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
@@ -63,7 +64,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         Form(
           key: _formKey,
           child: LabeledField(
-            label: 'Email address',
+            label: 'Email',
             controller: _email,
             hint: 'name@nmc.com.bh',
             keyboardType: TextInputType.emailAddress,
@@ -79,10 +80,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           ),
         ),
         const SizedBox(height: 16),
-        ElevatedButton(
-          onPressed: _sending ? null : _send,
-          child: _sending ? const ButtonSpinner() : const Text('Send reset link'),
-        ),
+        AppButton(label: 'Send reset link', loading: _sending, onPressed: _send),
         const SizedBox(height: 8),
         Center(child: LinkText('← Back to sign in', onTap: () => context.go('/login'))),
       ],

@@ -18,7 +18,10 @@ class AuthScaffold extends StatelessWidget {
             Expanded(
               child: Center(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 16),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 32,
+                    horizontal: 16,
+                  ),
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 400),
                     child: Column(
@@ -26,7 +29,7 @@ class AuthScaffold extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         const Center(child: NmcLogo()),
-                        const SizedBox(height: 32),
+                        const SizedBox(height: 2),
                         Container(
                           padding: const EdgeInsets.all(24),
                           decoration: BoxDecoration(
@@ -37,12 +40,14 @@ class AuthScaffold extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                title,
-                                style: const TextStyle(
-                                  fontSize: 22,
-                                  fontWeight: FontWeight.w700,
-                                  color: TAppColors.primary,
+                              Center(
+                                child: Text(
+                                  title,
+                                  style: const TextStyle(
+                                    fontSize: 22,
+                                    fontWeight: FontWeight.w700,
+                                    color: TAppColors.primary,
+                                  ),
                                 ),
                               ),
                               const SizedBox(height: 12),
@@ -93,7 +98,10 @@ class ErrorBanner extends StatelessWidget {
         color: TAppColors.cancelledBackground,
         borderRadius: BorderRadius.circular(4),
       ),
-      child: Text(message, style: const TextStyle(fontSize: 12, color: TAppColors.cancel)),
+      child: Text(
+        message,
+        style: const TextStyle(fontSize: 12, color: TAppColors.cancel),
+      ),
     );
   }
 }
@@ -122,13 +130,3 @@ class LinkText extends StatelessWidget {
   }
 }
 
-class ButtonSpinner extends StatelessWidget {
-  const ButtonSpinner({super.key});
-
-  @override
-  Widget build(BuildContext context) => const SizedBox(
-        height: 18,
-        width: 18,
-        child: CircularProgressIndicator(strokeWidth: 2, color: TAppColors.background),
-      );
-}

@@ -4,6 +4,7 @@ import 'package:nmc_panel/common/widgets/auth_scaffold.dart';
 import 'package:nmc_panel/common/widgets/labeled_field.dart';
 import 'package:nmc_panel/features/authentication/controllers/auth_controller.dart';
 import 'package:provider/provider.dart';
+import 'package:nmc_panel/common/widgets/app_large_btn.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -34,9 +35,9 @@ class _LoginScreenState extends State<LoginScreen> {
     final auth = context.watch<AuthController>();
 
     return AuthScaffold(
-      title: 'Sign in',
+      title: 'Login',
       children: [
-        const HelperText('Staff and administrator access to the NMC portal.'),
+        // const HelperText('Staff and administrator access to the NMC portal.'),
         if (auth.errorMessage != null) ErrorBanner(auth.errorMessage!),
         const SizedBox(height: 16),
         Form(
@@ -46,7 +47,7 @@ class _LoginScreenState extends State<LoginScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 LabeledField(
-                  label: 'Email address',
+                  label: 'Email',
                   controller: _email,
                   hint: 'name@nmc.com.bh',
                   keyboardType: TextInputType.emailAddress,
@@ -88,15 +89,7 @@ class _LoginScreenState extends State<LoginScreen> {
           }),
         ),
         const SizedBox(height: 8),
-        ElevatedButton(
-          onPressed: auth.busy ? null : _submit,
-          child: auth.busy ? const ButtonSpinner() : const Text('Sign in'),
-        ),
-        const SizedBox(height: 12),
-        const HelperText(
-          "You'll be taken to your branch bookings or the administration panel, "
-          'depending on your account.',
-        ),
+        AppButton(label: 'Login', loading: auth.busy, onPressed: _submit),
       ],
     );
   }

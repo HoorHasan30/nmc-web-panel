@@ -33,6 +33,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/imgs/
+    - assets/logos/
 
   fonts:
     - family: DM Sans

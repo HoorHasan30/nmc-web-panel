@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nmc_panel/common/widgets/app_large_btn.dart';
 import 'package:nmc_panel/common/widgets/auth_scaffold.dart';
 
 class CheckEmailScreen extends StatelessWidget {
@@ -16,9 +17,10 @@ class CheckEmailScreen extends StatelessWidget {
         HelperText('If an account exists for $who, a reset link is on its way. '
             'The link expires in 60 minutes.'),
         const SizedBox(height: 16),
-        OutlinedButton(
+        AppButton(
+          label: 'Back to sign in',
+          type: AppButtonType.outlined,
           onPressed: () => context.go('/login'),
-          child: const Text('Back to sign in'),
         ),
         const SizedBox(height: 12),
         const HelperText("Can't find it? Check your spam folder."),
