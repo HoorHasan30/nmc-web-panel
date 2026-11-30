@@ -255,7 +255,7 @@ class _BookingDetailPageState extends State<BookingDetailPage> {
         if (b.status.isOpen)
           Row(children: [
             SizedBox(
-              width: 130,
+              width: b.status == BookingStatus.pending ? 130 : 185,
               child: AppSmallButton(
                 label: b.status == BookingStatus.pending ? 'Confirm' : 'Complete booking',
                 loading: _busy,

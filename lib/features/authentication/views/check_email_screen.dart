@@ -10,7 +10,7 @@ class CheckEmailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final who = email.isEmpty ? 'your email' : email;
+    final who = email.isEmpty ? 'your email' : maskEmail(email);
     return AuthScaffold(
       title: 'Check your email',
       children: [
@@ -18,7 +18,7 @@ class CheckEmailScreen extends StatelessWidget {
             'The link expires in 60 minutes.'),
         const SizedBox(height: 16),
         AppButton(
-          label: 'Back to sign in',
+          label: 'Back to login',
           type: AppButtonType.outlined,
           onPressed: () => context.go('/login'),
         ),
@@ -27,4 +27,16 @@ class CheckEmailScreen extends StatelessWidget {
       ],
     );
   }
+}
+
+String maskEmail(String email) {
+  final parts = email.split('@');
+
+  if (parts.length != 2 || parts.first.isEmpty) return email;
+
+  final name = parts.first;
+  final firstLetter = name.characters.first;
+  final hiddenName = '*' * (name.length - 1);
+
+  return '$firstLetter$hiddenName@${parts.last}';
 }
