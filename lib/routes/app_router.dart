@@ -1,6 +1,5 @@
 import 'package:go_router/go_router.dart';
 import 'package:flutter/widgets.dart';
-import 'package:nmc_panel/features/admin/views/admin_home.dart';
 import 'package:nmc_panel/features/authentication/controllers/auth_controller.dart';
 import 'package:nmc_panel/features/authentication/models/app_user.dart';
 import 'package:nmc_panel/features/authentication/views/check_email_screen.dart';
@@ -76,7 +75,6 @@ GoRouter buildRouter(AuthController auth) {
           ),
         ],
       ),
-      GoRoute(path: '/admin', builder: (_, _) => const AdminHome()),
     ],
   );
 }
